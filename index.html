@@ -3,139 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arcade Duos - Premium</title>
+    <title>Arcade Duos | Premium Edition</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: rgba(30, 41, 59, 0.7);
-            --card-border: rgba(255, 255, 255, 0.1);
-            --accent: #10b981; /* Verde Esmeralda */
-            --accent-glow: rgba(16, 185, 129, 0.4);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --bg-dark: #020617;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #8b5cf6;
+            --glow-color: rgba(255, 255, 255, 0.1);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.1) 0%, transparent 40%);
-            color: var(--text-main);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
             min-height: 100vh;
-            padding: 2rem;
             overflow-x: hidden;
-        }
-
-        /* Header */
-        header {
-            text-align: center;
-            margin-bottom: 4rem;
-            animation: fadeInDown 1s ease-out;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            background: linear-gradient(to right, #fff, var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
-            letter-spacing: -1px;
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
-
-        /* Grid de Jogos */
-        .games-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .game-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 2rem;
-            cursor: pointer;
             position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(12px);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 220px;
         }
 
-        .game-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 20px var(--accent-glow);
-            border-color: var(--accent);
-        }
-
-        .game-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            z-index: 2;
-        }
-
-        .game-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.5;
-            z-index: 2;
-        }
-
-        .play-btn {
-            align-self: flex-start;
-            margin-top: auto;
-            color: var(--accent);
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: var(--transition);
-        }
-
-        .game-card:hover .play-btn {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Modal Overlay */
-        .modal-overlay {
+        /* Ambient Background Animation */
+        .ambient-light {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(8px);
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 25%);
+            filter: blur(60px);
+            animation: pulseLight 10s infinite alternate;
+        }
+
+        @keyframes pulseLight {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Header Premium */
+        header {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Grid System */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Card Premium com Mouse Glow Effect */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            cursor: pointer;
+            position: relative;
+            height: 240px;
+            padding: 2px; /* Espaço para a borda */
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Camada de conteúdo do card */
+        .card-content {
+            background: #0f172a;
+            height: 100%;
+            border-radius: 14px; /* Levemente menor que o card */
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Efeito de brilho que segue o mouse */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(
+                800px circle at var(--mouse-x) var(--mouse-y), 
+                rgba(255,255,255,0.15), 
+                transparent 40%
+            );
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: 1;
+        }
+
+        .games-grid:hover .card::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .play-indicator {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .card:hover .play-indicator {
+            opacity: 1;
+            transform: translateX(5px);
+            color: #fff;
+            text-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* Modal Ultra Glass */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 1000;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.4s ease;
         }
 
         .modal-overlay.active {
@@ -143,327 +201,359 @@
             pointer-events: all;
         }
 
-        .modal-content {
-            background: #1e293b;
+        .modal-box {
+            background: rgba(15, 23, 42, 0.9);
             width: 90%;
-            max-width: 600px;
-            border-radius: 20px;
-            border: 1px solid var(--card-border);
-            padding: 2rem;
+            max-width: 550px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 3rem;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
-            transform: scale(0.9);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
         }
 
-        .modal-overlay.active .modal-content {
-            transform: scale(1);
+        .modal-overlay.active .modal-box {
+            transform: scale(1) translateY(0);
         }
 
-        .close-modal {
+        .close-btn {
             position: absolute;
             top: 1.5rem;
             right: 1.5rem;
-            background: transparent;
+            background: rgba(255,255,255,0.1);
             border: none;
-            color: var(--text-muted);
-            font-size: 1.5rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: #fff;
             cursor: pointer;
-            transition: color 0.2s;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .close-modal:hover { color: #fff; }
+        .close-btn:hover { background: rgba(255,255,255,0.2); }
 
-        .game-area {
-            margin-top: 1.5rem;
+        /* Game Interface Area */
+        .game-stage {
+            margin-top: 2rem;
             min-height: 300px;
-            background: rgba(0,0,0,0.3);
-            border-radius: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 1rem;
         }
 
-        /* UI Elements para os Jogos */
-        .btn {
-            background: var(--accent);
-            color: #0f172a;
+        /* --- UI Components for Games --- */
+        .g-btn {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
             border: none;
-            padding: 0.8rem 1.5rem;
+            padding: 12px 30px;
             border-radius: 8px;
+            color: #fff;
             font-weight: 700;
             cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+            transition: 0.3s;
             margin-top: 1rem;
-            transition: transform 0.2s;
-        }
-        .btn:hover { transform: scale(1.05); filter: brightness(1.1); }
-        
-        .score-board {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: var(--accent);
         }
 
-        /* --- Estilos Específicos dos Jogos --- */
-        
-        /* Jogo da Velha */
-        .tictactoe-grid {
+        .g-btn:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Tic Tac Toe Premium Styles */
+        .ttt-board {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            width: 250px;
+            gap: 10px;
         }
-        .ttt-cell {
+        .ttt-sq {
+            width: 80px;
             height: 80px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 8px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2.5rem;
+            font-weight: bold;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: 0.2s;
         }
-        .ttt-cell:hover { background: rgba(255,255,255,0.2); }
-        
-        /* Animações */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .ttt-sq:hover { background: rgba(255,255,255,0.08); }
+        .ttt-sq.x { color: var(--accent-cyan); text-shadow: 0 0 15px var(--accent-cyan); }
+        .ttt-sq.o { color: var(--accent-purple); text-shadow: 0 0 15px var(--accent-purple); }
 
-        /* Responsividade */
         @media (max-width: 768px) {
             h1 { font-size: 2.5rem; }
-            .games-container { grid-template-columns: 1fr; }
+            .modal-box { padding: 1.5rem; width: 95%; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Arcade Duos</h1>
-        <p class="subtitle">Escolha um jogo e desafie seu amigo.</p>
-    </header>
+    <div class="ambient-light"></div>
 
-    <main class="games-container" id="gamesGrid">
-        </main>
+    <div class="container">
+        <header>
+            <h1>ARCADE DUOS</h1>
+            <p class="subtitle">Experiência Multijogador Minimalista</p>
+        </header>
 
-    <div class="modal-overlay" id="gameModal">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeGame()">&times;</button>
-            <h2 id="modalTitle" style="margin-bottom: 0.5rem; font-size: 2rem;">Nome do Jogo</h2>
-            <p id="modalDesc" style="color: var(--text-muted);">Descrição do jogo.</p>
+        <main class="games-grid" id="grid">
+            </main>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <span class="tag" id="mTag" style="color: var(--accent-cyan); border-color:var(--accent-cyan)">Strategy</span>
+            <h2 id="mTitle" style="font-size: 2rem; margin-bottom: 0.5rem;">Game Title</h2>
+            <p id="mDesc" style="color: var(--text-secondary); margin-bottom: 1rem;">Game description goes here.</p>
+            <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.1); width: 100%;">
             
-            <div id="gameInterface" class="game-area">
+            <div id="stage" class="game-stage">
                 </div>
         </div>
     </div>
 
     <script>
-        // Dados dos Jogos
-        const games = [
-            { id: 'velha', title: 'Jogo da Velha', desc: 'O clássico 3x3. Quem alinhar 3 vence.', color: '#10b981' },
-            { id: 'ppt', title: 'Pedra, Papel, Tesoura', desc: 'Rodadas rápidas de sorte e estratégia.', color: '#3b82f6' },
-            { id: 'click', title: 'Batalha de Cliques', desc: 'Quem clica mais rápido em 10s?', color: '#f59e0b' },
-            { id: 'memoria', title: 'Jogo da Memória', desc: 'Encontre os pares antes do seu rival.', color: '#8b5cf6' },
-            { id: 'reflexo', title: 'Teste de Reflexo', desc: 'Aperte quando ficar verde!', color: '#ef4444' },
-            { id: 'dados', title: 'Duelo de Dados', desc: 'Quem tirar o maior número ganha.', color: '#ec4899' },
-            { id: 'adivinha', title: 'Adivinhe o Número', desc: 'Tente acertar o número secreto.', color: '#14b8a6' },
-            { id: 'matematica', title: 'Duelo Matemático', desc: 'Resolva a conta primeiro.', color: '#f97316' },
-            { id: 'cores', title: 'Cores Confusas', desc: 'Clique no nome da cor, não na tinta.', color: '#6366f1' },
-            { id: 'sorte', title: 'Roleta da Sorte', desc: 'Gire e veja quem tem mais sorte.', color: '#84cc16' }
+        // Configuração dos Jogos
+        const gamesDB = [
+            { id: 'ttt', name: 'Neon Tic-Tac-Toe', type: 'Estratégia', desc: 'O clássico reinventado. Alinhe 3 para vencer.', color: '#06b6d4' },
+            { id: 'click', name: 'Hyper Clickers', type: 'Ação', desc: 'Teste de velocidade. Quem clica mais rápido em 10s?', color: '#f43f5e' },
+            { id: 'ppt', name: 'Rock Paper Scissors', type: 'Sorte', desc: 'Pedra, Papel e Tesoura com animações.', color: '#eab308' },
+            { id: 'math', name: 'Math Duel', type: 'Cérebro', desc: 'Resolva a equação matemática primeiro.', color: '#8b5cf6' },
+            { id: 'memory', name: 'Cyber Memory', type: 'Memória', desc: 'Encontre os pares no grid cibernético.', color: '#10b981' },
+            { id: 'react', name: 'Reaction Time', type: 'Reflexo', desc: 'Clique assim que a cor mudar.', color: '#f97316' }
         ];
 
-        const grid = document.getElementById('gamesGrid');
-        const modal = document.getElementById('gameModal');
-        const gameInterface = document.getElementById('gameInterface');
-
-        // Renderizar Grid
-        games.forEach(game => {
+        const grid = document.getElementById('grid');
+        
+        // Renderizar Cards
+        gamesDB.forEach(game => {
             const card = document.createElement('div');
-            card.className = 'game-card';
+            card.className = 'card';
             card.innerHTML = `
-                <div>
-                    <h3 style="color: ${game.color}">${game.title}</h3>
-                    <p>${game.desc}</p>
+                <div class="card-content">
+                    <div>
+                        <span class="tag" style="color: ${game.color}; border-color: ${game.color}33">${game.type}</span>
+                        <h3>${game.name}</h3>
+                        <p>${game.desc}</p>
+                    </div>
+                    <div class="play-indicator">
+                        INICIAR PARTIDA <span>→</span>
+                    </div>
                 </div>
-                <span class="play-btn" style="color: ${game.color}">Jogar Agora →</span>
             `;
-            card.onclick = () => openGame(game);
+            card.onclick = () => openModal(game);
             grid.appendChild(card);
         });
 
-        function openGame(game) {
-            document.getElementById('modalTitle').innerText = game.title;
-            document.getElementById('modalTitle').style.color = game.color;
-            document.getElementById('modalDesc').innerText = game.desc;
-            modal.classList.add('active');
-            loadGameEngine(game.id);
-        }
+        // Efeito "Spotlight" no Mouse
+        document.getElementById('grid').onmousemove = e => {
+            for(const card of document.getElementsByClassName('card')) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            }
+        };
 
-        function closeGame() {
-            modal.classList.remove('active');
-            gameInterface.innerHTML = ''; // Limpa o jogo
-        }
+        // Modal Logic
+        const modal = document.getElementById('modal');
+        const stage = document.getElementById('stage');
 
-        // --- MOTOR DOS JOGOS ---
-        function loadGameEngine(id) {
-            gameInterface.innerHTML = '';
+        function openModal(game) {
+            document.getElementById('mTitle').innerText = game.name;
+            document.getElementById('mDesc').innerText = game.desc;
+            document.getElementById('mTag').innerText = game.type;
+            document.getElementById('mTag').style.color = game.color;
+            document.getElementById('mTag').style.borderColor = game.color; // Correção aqui
             
-            // Lógica Específica para os Top 3 Jogos
-            if(id === 'velha') initTicTacToe();
-            else if(id === 'ppt') initRPS();
-            else if(id === 'click') initClickBattle();
-            else initPlaceholder(id);
+            modal.classList.add('active');
+            loadGame(game.id);
         }
 
-        // 1. Jogo da Velha (Completo)
-        function initTicTacToe() {
-            let turn = 'X';
+        function closeModal() {
+            modal.classList.remove('active');
+            setTimeout(() => stage.innerHTML = '', 300); // Limpa após animação
+        }
+
+        // Motor dos Jogos
+        function loadGame(id) {
+            stage.innerHTML = '';
+            if(id === 'ttt') startTicTacToe();
+            else if(id === 'click') startClickBattle();
+            else if(id === 'ppt') startRPS();
+            else stage.innerHTML = `<p style="opacity:0.5">Módulo ${id} em desenvolvimento...</p>`;
+        }
+
+        // --- JOGO DA VELHA (Premium) ---
+        function startTicTacToe() {
             let board = Array(9).fill(null);
+            let turn = 'X';
             let active = true;
 
-            const gridDiv = document.createElement('div');
-            gridDiv.className = 'tictactoe-grid';
-            
-            const status = document.createElement('p');
-            status.style.marginBottom = '1rem';
-            status.innerText = `Vez do Jogador: ${turn}`;
-            gameInterface.appendChild(status);
-
-            board.forEach((_, i) => {
-                const cell = document.createElement('div');
-                cell.className = 'ttt-cell';
-                cell.onclick = () => {
-                    if(!board[i] && active) {
-                        board[i] = turn;
-                        cell.innerText = turn;
-                        cell.style.color = turn === 'X' ? '#10b981' : '#3b82f6';
-                        
-                        if(checkWinner(board)) {
-                            status.innerText = `Jogador ${turn} Venceu! 🎉`;
-                            active = false;
-                        } else if(!board.includes(null)) {
-                            status.innerText = "Empate!";
-                            active = false;
-                        } else {
-                            turn = turn === 'X' ? 'O' : 'X';
-                            status.innerText = `Vez do Jogador: ${turn}`;
-                        }
-                    }
-                };
-                gridDiv.appendChild(cell);
-            });
-            gameInterface.appendChild(gridDiv);
-            
-            const resetBtn = document.createElement('button');
-            resetBtn.className = 'btn';
-            resetBtn.innerText = 'Reiniciar';
-            resetBtn.onclick = initTicTacToe;
-            gameInterface.appendChild(resetBtn);
-        }
-
-        function checkWinner(board) {
-            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-            return wins.some(c => board[c[0]] && board[c[0]] === board[c[1]] && board[c[1]] === board[c[2]]);
-        }
-
-        // 2. Batalha de Cliques (Completo)
-        function initClickBattle() {
-            let p1Score = 0, p2Score = 0;
-            let time = 5;
-            let active = false;
-
-            const html = `
-                <div class="score-board">
-                    <span style="color:#ef4444">P1 (A): <span id="s1">0</span></span>
-                    <span style="color:#fff" id="timer">05s</span>
-                    <span style="color:#3b82f6">P2 (L): <span id="s2">0</span></span>
-                </div>
-                <p style="text-align:center; margin-bottom:1rem">Pressione 'A' e 'L' rapidamente!</p>
-                <button id="startClick" class="btn">Começar</button>
+            const box = document.createElement('div');
+            box.innerHTML = `
+                <div class="ttt-board" id="tttBoard"></div>
+                <p id="tttStatus" style="margin-top:1.5rem; color:var(--text-secondary)">Vez do Jogador <span style="color:var(--accent-cyan); font-weight:bold">X</span></p>
+                <button class="g-btn" onclick="startTicTacToe()">Reiniciar</button>
             `;
-            gameInterface.innerHTML = html;
+            stage.appendChild(box);
 
-            document.getElementById('startClick').onclick = () => {
+            const gridDiv = document.getElementById('tttBoard');
+            
+            const render = () => {
+                gridDiv.innerHTML = '';
+                board.forEach((val, i) => {
+                    const sq = document.createElement('div');
+                    sq.className = `ttt-sq ${val ? val.toLowerCase() : ''}`;
+                    sq.innerText = val || '';
+                    sq.onclick = () => play(i);
+                    gridDiv.appendChild(sq);
+                });
+            };
+
+            const play = (i) => {
+                if(!board[i] && active) {
+                    board[i] = turn;
+                    if(checkWin()) {
+                        document.getElementById('tttStatus').innerHTML = `<span style="color:${turn=='X'?'var(--accent-cyan)':'var(--accent-purple)'}">Vitória do Jogador ${turn}!</span> 🎉`;
+                        active = false;
+                    } else if(!board.includes(null)) {
+                        document.getElementById('tttStatus').innerText = "Empate!";
+                        active = false;
+                    } else {
+                        turn = turn === 'X' ? 'O' : 'X';
+                        const color = turn === 'X' ? 'var(--accent-cyan)' : 'var(--accent-purple)';
+                        document.getElementById('tttStatus').innerHTML = `Vez do Jogador <span style="color:${color}; font-weight:bold">${turn}</span>`;
+                    }
+                    render();
+                }
+            };
+
+            const checkWin = () => {
+                const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+                return wins.some(c => board[c[0]] && board[c[0]] === board[c[1]] && board[c[1]] === board[c[2]]);
+            }
+
+            render();
+        }
+
+        // --- Batalha de Cliques ---
+        function startClickBattle() {
+            let s1 = 0, s2 = 0, time = 10, active = false;
+            stage.innerHTML = `
+                <div style="display:flex; justify-content:space-between; width:100%; margin-bottom:2rem">
+                    <div style="text-align:center">
+                        <h3 style="color:var(--accent-cyan)">P1 (Tecla A)</h3>
+                        <p style="font-size:3rem" id="sc1">0</p>
+                    </div>
+                    <div style="text-align:center">
+                        <p style="font-size:1.5rem; color:#fff" id="timer">10s</p>
+                    </div>
+                    <div style="text-align:center">
+                        <h3 style="color:var(--accent-purple)">P2 (Tecla L)</h3>
+                        <p style="font-size:3rem" id="sc2">0</p>
+                    </div>
+                </div>
+                <button id="startBtn" class="g-btn">Começar Batalha</button>
+            `;
+
+            document.getElementById('startBtn').onclick = function() {
                 if(active) return;
+                this.style.display = 'none';
                 active = true;
-                p1Score = 0; p2Score = 0;
-                time = 5;
-                document.getElementById('startClick').style.display = 'none';
+                s1 = 0; s2 = 0; time = 10;
+                updateScores();
                 
-                const interval = setInterval(() => {
+                const int = setInterval(() => {
                     time--;
                     document.getElementById('timer').innerText = `0${time}s`;
                     if(time <= 0) {
-                        clearInterval(interval);
+                        clearInterval(int);
                         active = false;
-                        let winner = p1Score > p2Score ? 'P1 Venceu!' : (p2Score > p1Score ? 'P2 Venceu!' : 'Empate!');
-                        document.getElementById('startClick').innerText = `${winner} Jogar de novo?`;
-                        document.getElementById('startClick').style.display = 'block';
+                        let msg = s1 > s2 ? 'P1 Venceu!' : (s2 > s1 ? 'P2 Venceu!' : 'Empate!');
+                        document.getElementById('timer').innerText = msg;
+                        this.innerText = 'Jogar Novamente';
+                        this.style.display = 'block';
                     }
                 }, 1000);
 
                 window.onkeydown = (e) => {
                     if(!active) return;
-                    if(e.key.toLowerCase() === 'a') { p1Score++; document.getElementById('s1').innerText = p1Score; }
-                    if(e.key.toLowerCase() === 'l') { p2Score++; document.getElementById('s2').innerText = p2Score; }
+                    if(e.key.toLowerCase() === 'a') { s1++; updateScores(); }
+                    if(e.key.toLowerCase() === 'l') { s2++; updateScores(); }
                 };
             };
+
+            function updateScores() {
+                document.getElementById('sc1').innerText = s1;
+                document.getElementById('sc2').innerText = s2;
+            }
         }
 
-        // 3. Pedra Papel Tesoura (Simples)
-        function initRPS() {
-            gameInterface.innerHTML = `
-                <div style="display:flex; gap:2rem; text-align:center;">
-                    <div>
-                        <h3>J1</h3>
-                        <p style="font-size:3rem" id="r1">❓</p>
+         // --- Pedra Papel Tesoura ---
+         function startRPS() {
+            stage.innerHTML = `
+                <div style="display:flex; gap:20px; align-items:center;">
+                    <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:12px; min-width:80px; text-align:center">
+                        <div id="p1h" style="font-size:3rem">✊</div>
+                        <small>P1</small>
                     </div>
-                     <div>
-                        <h3>VS</h3>
-                    </div>
-                    <div>
-                        <h3>J2</h3>
-                        <p style="font-size:3rem" id="r2">❓</p>
+                    <span style="font-weight:bold; color:var(--text-secondary)">VS</span>
+                    <div style="background:rgba(255,255,255,0.05); padding:20px; border-radius:12px; min-width:80px; text-align:center">
+                        <div id="p2h" style="font-size:3rem">✊</div>
+                        <small>P2</small>
                     </div>
                 </div>
-                <button class="btn" onclick="playRPS()">Jogar Rodada</button>
-                <p id="rpsResult" style="margin-top:1rem; font-weight:bold"></p>
+                <p id="res" style="margin: 1.5rem 0; font-weight:bold; min-height:24px"></p>
+                <button class="g-btn" onclick="runRPS()">Jogar</button>
             `;
-        }
+         }
 
-        window.playRPS = function() {
-            const opts = ['👊', '✋', '✌️'];
-            const r1 = opts[Math.floor(Math.random() * 3)];
-            const r2 = opts[Math.floor(Math.random() * 3)];
-            document.getElementById('r1').innerText = r1;
-            document.getElementById('r2').innerText = r2;
+         window.runRPS = function() {
+            const hands = ['✊', '✋', '✌️'];
+            const h1 = document.getElementById('p1h');
+            const h2 = document.getElementById('p2h');
+            const res = document.getElementById('res');
             
-            let res = "Empate!";
-            if((r1=='👊' && r2=='✌️') || (r1=='✋' && r2=='👊') || (r1=='✌️' && r2=='✋')) res = "J1 Venceu!";
-            else if(r1 !== r2) res = "J2 Venceu!";
-            
-            document.getElementById('rpsResult').innerText = res;
-        }
+            // Animação simples
+            let count = 0;
+            const anim = setInterval(() => {
+                h1.innerText = hands[count % 3];
+                h2.innerText = hands[(count+1) % 3];
+                count++;
+                if(count > 10) {
+                    clearInterval(anim);
+                    finish();
+                }
+            }, 100);
 
-        // Placeholder para outros jogos
-        function initPlaceholder(id) {
-            gameInterface.innerHTML = `
-                <div style="text-align:center">
-                    <p style="font-size:3rem; margin-bottom:1rem">🚧</p>
-                    <p>O modo <strong>${id}</strong> está em desenvolvimento.</p>
-                    <p>Tente o Jogo da Velha ou Batalha de Cliques!</p>
-                </div>
-            `;
-        }
+            function finish() {
+                const v1 = Math.floor(Math.random()*3);
+                const v2 = Math.floor(Math.random()*3);
+                h1.innerText = hands[v1];
+                h2.innerText = hands[v2];
+
+                if(v1 === v2) res.innerText = "Empate!";
+                else if((v1==0 && v2==2) || (v1==1 && v2==0) || (v1==2 && v2==1)) {
+                    res.innerHTML = "<span style='color:var(--accent-cyan)'>Jogador 1 Venceu!</span>";
+                } else {
+                    res.innerHTML = "<span style='color:var(--accent-purple)'>Jogador 2 Venceu!</span>";
+                }
+            }
+         }
     </script>
 </body>
 </html>
