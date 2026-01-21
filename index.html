@@ -3,241 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VITOLINO03 | PRO</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
-    
+    <title>Kit da Criança Cristã | Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #ffffff;
-            --accent: #6366f1; /* Roxo moderno */
-            --bg: #030303;
-            --glass: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.08);
+            --primary: #264CAF; /* Azul Profissional */
+            --accent: #EF3220;  /* Vermelho Chamada */
+            --bg: #F8FAFC;
+            --text: #1E293B;
+            --white: #FFFFFF;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 
-        body {
-            background-color: var(--bg);
-            color: var(--primary);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow-x: hidden;
-        }
-
-        /* Efeito de luz de fundo que segue o mouse */
-        #cursor-blur {
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-            transform: translate(-50%, -50%);
-            filter: blur(40px);
-            transition: width 0.3s, height 0.3s;
-        }
-
-        .container {
-            position: relative;
-            z-index: 1;
-            width: 90%;
-            max-width: 450px;
-            padding: 40px 20px;
+        /* Hero Section */
+        .hero {
+            padding: 80px 20px;
+            background: radial-gradient(circle at top right, #e0e7ff 0%, #F8FAFC 50%);
             text-align: center;
         }
 
-        /* Header do Perfil */
-        .profile {
-            margin-bottom: 40px;
-        }
-
-        .profile-img-container {
-            position: relative;
+        .badge {
+            background: #DCE7FF;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 24px;
             display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        .profile-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 2px solid var(--glass-border);
-            padding: 5px;
-            object-fit: cover;
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .profile-img-container:hover .profile-img {
-            transform: scale(1.1) rotate(5deg);
-            border-color: var(--accent);
         }
 
         h1 {
-            font-weight: 700;
-            letter-spacing: -1px;
-            font-size: 2rem;
-            margin-bottom: 8px;
-            background: linear-gradient(to right, #fff, #888);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 3rem;
+            line-height: 1.1;
+            max-width: 800px;
+            margin: 0 auto 24px;
+            color: var(--primary);
         }
 
-        p.subtitle {
-            color: #888;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* Links Estilo Profissional */
-        .links-grid {
-            display: grid;
-            gap: 16px;
-        }
-
-        .link-card {
-            position: relative;
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            padding: 18px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            color: white;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        .vsl-container {
+            max-width: 800px;
+            margin: 40px auto;
+            border-radius: 24px;
             overflow: hidden;
-            backdrop-filter: blur(10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            background: #000;
+            aspect-ratio: 16/9;
         }
 
-        /* Efeito de Fumaça/Brilho ao passar o mouse */
-        .link-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.1) 0%, transparent 50%);
-            opacity: 0;
-            transition: opacity 0.4s;
+        /* Botão de Chamada (CTA) com Efeito */
+        .cta-button {
+            background: #00B32E;
+            color: white;
+            padding: 22px 40px;
+            border-radius: 16px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 179, 46, 0.3);
+            animation: pulse 2s infinite;
         }
 
-        .link-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.07);
-            border-color: rgba(255, 255, 255, 0.3);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
         }
 
-        .link-card:hover::before {
-            opacity: 1;
+        /* Seção de Benefícios (Grid Profissional) */
+        .features {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
         }
 
-        .icon-box {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-right: 15px;
-            transition: 0.3s;
+        .feature-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #E2E8F0;
+            transition: transform 0.3s ease;
         }
 
-        .link-card:hover .icon-box {
-            background: var(--accent);
-            transform: scale(1.1);
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
         }
 
-        .icon-box img {
-            width: 22px;
-            height: 22px;
-            object-fit: contain;
-        }
-
-        .link-text {
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        footer {
-            margin-top: 50px;
-            color: #444;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
+        .feature-card h3 {
+            margin-bottom: 16px;
+            color: var(--primary);
         }
 
         /* Responsividade */
-        @media (max-width: 480px) {
-            .container { width: 95%; }
-            h1 { font-size: 1.6rem; }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .cta-button { width: 100%; font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
 
-    <div id="cursor-blur"></div>
+    <section class="hero">
+        <span class="badge">Aprender brincando é possível!</span>
+        <h1>Transforme a Educação Bíblica do seu filho com diversão</h1>
+        
+        <div class="vsl-container">
+            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/1Rr4H89Bq3c" frameborder="0" allowfullscreen></iframe>
+        </div>
 
-    <div class="container">
-        <header class="profile">
-            <div class="profile-img-container">
-                <img src="teste1.jpg" alt="Vitolino" class="profile-img">
-            </div>
-            <h1>VITOLINO03</h1>
-            <p class="subtitle">Content Creator & Streamer</p>
-        </header>
+        <a href="https://pay.kiwify.com.br/0ByRkA3" class="cta-button">
+            QUERO O ACESSO AGORA
+        </a>
+    </section>
 
-        <main class="links-grid">
-            <a href="#" class="link-card">
-                <div class="icon-box"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Twitch_Glitch_Logo_Purple.svg"></div>
-                <span class="link-text">Twitch Live</span>
-            </a>
+    <section class="features">
+        <div class="feature-card">
+            <h3>Desenvolvimento Espiritual</h3>
+            <p>Estimule a fé das crianças de forma envolvente e lúdica.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Curiosidade Bíblica</h3>
+            <p>Atividades que despertam o interesse natural pelos assuntos do Reino.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Preço Acessível</h3>
+            <p>O melhor conteúdo cristão infantil com um valor que cabe no seu bolso.</p>
+        </div>
+    </section>
 
-            <a href="#" class="link-card">
-                <div class="icon-box"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg"></div>
-                <span class="link-text">Facebook Gaming</span>
-            </a>
-
-            <a href="#" class="link-card">
-                <div class="icon-box"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg"></div>
-                <span class="link-text">Instagram</span>
-            </a>
-
-            <a href="#" class="link-card">
-                <div class="icon-box"><img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg"></div>
-                <span class="link-text">YouTube</span>
-            </a>
-        </main>
-
-        <footer>&copy; 2026 VITOLINO03 • DESIGN PREMIUM</footer>
-    </div>
-
-    <script>
-        // Efeito de Holofote no fundo
-        const blur = document.getElementById('cursor-blur');
-        document.addEventListener('mousemove', (e) => {
-            blur.style.left = e.clientX + 'px';
-            blur.style.top = e.clientY + 'px';
-        });
-
-        // Efeito de brilho dinâmico nos botões baseado na posição do mouse
-        document.querySelectorAll('.link-card').forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / card.clientWidth) * 100;
-                const y = ((e.clientY - rect.top) / card.clientHeight) * 100;
-                card.style.setProperty('--x', x + '%');
-                card.style.setProperty('--y', y + '%');
-            });
-        });
-    </script>
 </body>
 </html>
